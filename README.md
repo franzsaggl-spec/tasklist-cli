@@ -1,30 +1,19 @@
-# tasklist-cli template (UV-first, Claude-style install options)
+# tasklist-cli
 
-A modern internal Python CLI template optimized for:
+Simple, fast CLI task manager with JSON-first output for automation.
 
-- UV-first development
-- AI-agent-first command UX
-- strict local validation (no CI)
-- integration tests only
-- automatic updates on each CLI invocation
-- Linux + Windows native one-liner install scripts
-- Homebrew + WinGet distribution options
+## Features
 
-## Stack (state-of-the-art + mainstream)
+- Add, list, complete, remove, and clear tasks
+- JSON output by default (good for agents/scripts)
+- Local file storage
+- Background auto-update on CLI usage (native install path)
 
-- CLI: `typer`
-- Output: `rich`
-- Config/env: `pydantic-settings`
-- Lint/format: `ruff`
-- Types: `mypy`
-- Tests: `pytest` + coverage
-- Docs: `mkdocs-material` + `mkdocstrings`
+## Install
 
-## Install options (same model you requested)
+### Native install (recommended)
 
-### Native Install (Recommended)
-
-macOS/Linux/WSL:
+macOS / Linux / WSL:
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/franzsaggl-spec/tasklist-cli/main/scripts/install.sh | bash
@@ -42,72 +31,48 @@ Windows CMD:
 curl -fsSL https://raw.githubusercontent.com/franzsaggl-spec/tasklist-cli/main/scripts/install.cmd -o install.cmd && install.cmd && del install.cmd
 ```
 
-**Native install behavior:** background auto-update on CLI usage.
+### Other distribution channels
 
-### Homebrew
+- Homebrew: `brew install --cask tasklist-cli`
+- WinGet: `winget install franzsaggl-spec.TasklistCli`
 
-```bash
-brew install --cask tasklist-cli
-```
-
-No package-manager auto-update. Use:
+## Usage
 
 ```bash
-brew upgrade tasklist-cli
+tasklist add "buy milk"
+tasklist add "write report" --priority high
+tasklist list
+tasklist done 1
+tasklist list --done
+tasklist remove 2
+tasklist clear --yes
 ```
 
-### WinGet
-
-```powershell
-winget install franzsaggl-spec.TasklistCli
-```
-
-No package-manager auto-update. Use:
-
-```powershell
-winget upgrade franzsaggl-spec.TasklistCli
-```
-
-## Quick start (dev)
+Use human-friendly output when needed:
 
 ```bash
-cp -R python-cli-template my-new-cli
-cd my-new-cli
+tasklist list --no-json
+```
+
+## Configuration
+
+- `TASKLIST_DB_PATH` — path to task DB file
+- `TASKLIST_DISABLE_AUTO_UPDATE=1` — disable background auto-update
+
+Default DB path:
+
+- Linux/macOS: `~/.tasklist/tasks.json`
+- Windows: `%USERPROFILE%\.tasklist\tasks.json`
+
+## Development
+
+```bash
 uv sync --extra dev
 ./scripts/pre-commit-check.sh
-uv run tasklist --help
 ```
 
-## Validation gate (no CI)
+Validation includes:
 
-`CLAUDE.md` enforces this before every commit:
-
-```bash
-uv run ruff format .
-uv run ruff check --fix .
-uv run mypy src
-uv run pytest --cov=tasklist_cli --cov-report=term-missing --cov-fail-under=85
-```
-
-## Auto-update behavior
-
-The CLI attempts a non-blocking background update on every invocation.
-
-- default: enabled
-- opt-out: `TASKLIST_DISABLE_AUTO_UPDATE=1`
-
-## Secrets policy
-
-Tokens/keys only via env vars.
-
-- Linux/macOS shell rc files (`~/.bashrc`, `~/.zshrc`, ...)
-- Windows **User Environment Variables**
-
-## Docs
-
-- serve: `uv run mkdocs serve`
-- build: `uv run mkdocs build`
-- deploy GitHub Pages: `uv run mkdocs gh-deploy`
-
-Claude docs discovery index:
-- https://code.claude.com/docs/llms.txt
+- Ruff (format + lint)
+- MyPy (strict)
+- Integration tests + coverage gate

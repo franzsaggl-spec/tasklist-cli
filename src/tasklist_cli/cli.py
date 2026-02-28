@@ -1,15 +1,15 @@
 import typer
 
-from tasklist_cli.commands.tasks import app as tasks_app
+from tasklist_cli.commands import register_commands
 from tasklist_cli.updater import maybe_auto_update
 
 app = typer.Typer(
     add_completion=False,
     no_args_is_help=True,
-    help="Simple task list CLI (AI-agent-first output)",
+    help="Simple task list CLI",
 )
 
-app.add_typer(tasks_app)
+register_commands(app)
 
 
 @app.callback()
